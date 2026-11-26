@@ -60,7 +60,7 @@ The overall workflow consists of:
 - Develop automatic memory extraction and persistence.
 - Implement semantic memory retrieval using cosine similarity.
 
-### 💻 Developer 4 – Harshavardhan M
+### 💻 Developer 4 – Harshavardan M
 **Security Guardrails & Quantitative Evaluation**
 - Implement input guardrails for prompt injection.
 - Implement PII detection and sanitization.
