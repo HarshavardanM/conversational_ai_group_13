@@ -10,16 +10,19 @@ mock implementations. Execution success does not imply
 that the answer is factually correct.
 """
 
+import sys
 from pathlib import Path
 from time import perf_counter
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+for _p in [str(PROJECT_ROOT), str(PROJECT_ROOT / "worker-agents" / "src"), str(PROJECT_ROOT / "memory-engine" / "src")]:
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import pandas as pd
 from langgraph.checkpoint.memory import MemorySaver
 
 from orchestration.graph import build_orchestrator_graph
-
-
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DATASET_PATH = PROJECT_ROOT / "evaluation" / "evaluation_dataset.csv"
 RESULTS_DIR = PROJECT_ROOT / "results"

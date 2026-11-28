@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+
+_DIR = Path(__file__).resolve().parent
+for _p in [str(_DIR), str(_DIR / "src")]:
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 from src.worker_agents.analytical_agent import AnalyticalAgent
 from src.worker_agents.research_agent import ResearchAgent
 from src.worker_agents.schemas import (
