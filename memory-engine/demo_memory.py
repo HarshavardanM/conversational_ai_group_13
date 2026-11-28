@@ -21,10 +21,16 @@ import sys
 import tempfile
 import textwrap
 
+from pathlib import Path
+
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
     pass
+
+_SRC = Path(__file__).resolve().parent / "src"
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
 
 from memory_engine import (
     MemoryConfig,

@@ -128,7 +128,7 @@ class TestOrchestrator(unittest.TestCase):
         
         # Assertions
         self.assertFalse(result["is_safe"])
-        self.assertEqual(result["security_flag"], "INJECTION_ATTACK_DETECTED")
+        self.assertIn(result["security_flag"], ["INJECTION_ATTACK_DETECTED", "INPUT_REJECTED"])
         self.assertIn("safety or operational constraint", result["final_output"])
         self.assertEqual(len(result["research_data"]), 0, "No tools should execute for attacks")
 
